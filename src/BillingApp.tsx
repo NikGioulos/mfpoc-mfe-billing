@@ -9,12 +9,12 @@ function Payments() {
     return <div>Payments</div>
 }
 
-export default function BillingApp({ user }: MfeProps) {
+export default function BillingApp({ user, selectedMandator }: MfeProps) {
     const canAccess = user.permissions.includes('billing.read')
 
     return (
         <div style={{ padding: 20 }}>
-            <h2>Billing Module</h2>
+            <h2>Billing Module — {selectedMandator.name}</h2>
             <p>Logged user: {user.username}</p>
 
             {!canAccess && (
